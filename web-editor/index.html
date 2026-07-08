@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevboard - Config Editor</title>
+    <meta name="description" content="Visual configuration editor for Kevboard ZMK firmware.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-panel">
+            <h1>Kevboard <span>Configurator</span></h1>
+            <button class="primary-btn" id="exportBtn">Export Keymap</button>
+        </header>
+
+        <main class="editor-workspace">
+            <aside class="sidebar glass-panel">
+                <h3>Layers</h3>
+                <ul class="layer-list" id="layerList">
+                    <li class="active">Base Layer</li>
+                    <li>Lower</li>
+                    <li>Raise</li>
+                    <li>Adjust</li>
+                </ul>
+                
+                <h3 class="mt-4">Tools</h3>
+                <div class="tool-grid">
+                    <button class="tool-btn">Q</button>
+                    <button class="tool-btn">W</button>
+                    <button class="tool-btn">E</button>
+                    <button class="tool-btn">R</button>
+                    <button class="tool-btn">T</button>
+                    <button class="tool-btn">Y</button>
+                </div>
+            </aside>
+
+            <section class="keyboard-view glass-panel">
+                <div class="keyboard-layout" id="keyboardLayout">
+                    <!-- Dynamic keys will be rendered here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
