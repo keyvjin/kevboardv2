@@ -3,3 +3,7 @@ zmk/
 modules/
 tools/
 .west/
+
+# Local ZMK Workspace
+.zmk-workspace/
+firmware/

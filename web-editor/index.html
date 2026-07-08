@@ -9,40 +9,102 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="app-container">
-        <header class="glass-panel">
-            <h1>Kevboard <span>Configurator</span></h1>
-            <button class="primary-btn" id="exportBtn">Export Keymap</button>
-        </header>
+    <div class="global-layout">
+        
+        <!-- Global App Sidebar -->
+        <nav class="global-sidebar glass-panel">
+            <div class="brand">
+                <h2>Kevboard</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="view-home">🏠 Home</li>
+                <li class="nav-item" data-target="view-editor">⌨️ Keymap Editor</li>
+                <!-- Extensible area for future features -->
+                <!-- <li class="nav-item" data-target="view-macros">📊 Macros</li> -->
+            </ul>
+        </nav>
 
-        <main class="editor-workspace">
-            <aside class="sidebar glass-panel">
-                <h3>Layers</h3>
-                <ul class="layer-list" id="layerList">
-                    <li class="active">Base Layer</li>
-                    <li>Lower</li>
-                    <li>Raise</li>
-                    <li>Adjust</li>
-                </ul>
-                
-                <h3 class="mt-4">Tools</h3>
-                <div class="tool-grid">
-                    <button class="tool-btn">Q</button>
-                    <button class="tool-btn">W</button>
-                    <button class="tool-btn">E</button>
-                    <button class="tool-btn">R</button>
-                    <button class="tool-btn">T</button>
-                    <button class="tool-btn">Y</button>
-                </div>
-            </aside>
+        <!-- Main Content Area -->
+        <div class="main-content">
+            
+            <!-- ================= HOME VIEW ================= -->
+            <div id="view-home" class="view view-active">
+                <header class="glass-panel">
+                    <h1>Welcome to <span>Kevboard</span></h1>
+                </header>
+                <main class="home-dashboard glass-panel">
+                    <h2>Dashboard</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Manage your custom ZMK firmware configurations locally or in the cloud.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Active Board</h3>
+                            <p>Eyelash Corne</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Configured Layers</h3>
+                            <p id="homeLayerCount">--</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Local Server</h3>
+                            <p id="homeServerStatus">Checking...</p>
+                        </div>
+                    </div>
+                </main>
+            </div>
 
-            <section class="keyboard-view glass-panel">
-                <div class="keyboard-layout" id="keyboardLayout">
-                    <!-- Dynamic keys will be rendered here -->
+            <!-- ================= EDITOR VIEW ================= -->
+            <div id="view-editor" class="view view-hidden">
+                <header class="glass-panel">
+                    <h1>Kevboard <span>Configurator</span></h1>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="primary-btn" id="exportBtn">Export Keymap</button>
+                        <button class="primary-btn" id="compileBtn" style="background: #10b981;">Compile Firmware</button>
+                    </div>
+                </header>
+
+                <main class="editor-workspace">
+                    <aside class="sidebar glass-panel">
+                        <h3>Layers</h3>
+                        <ul class="layer-list" id="layerList">
+                            <!-- Dynamically populated -->
+                        </ul>
+                        
+                        <h3 class="mt-4">Tools</h3>
+                        <div class="tool-grid">
+                            <button class="tool-btn">Q</button>
+                            <button class="tool-btn">W</button>
+                            <button class="tool-btn">E</button>
+                            <button class="tool-btn">R</button>
+                            <button class="tool-btn">T</button>
+                            <button class="tool-btn">Y</button>
+                        </div>
+                    </aside>
+
+                    <section class="keyboard-view glass-panel">
+                        <div class="keyboard-layout" id="keyboardLayout">
+                            <!-- Dynamic keys will be rendered here -->
+                        </div>
+                    </section>
+                </main>
+            </div>
+
+        </div>
+
+        <!-- Compile Logs Modal -->
+        <div id="logsOverlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100; justify-content: center; align-items: center; padding: 2rem;">
+            <div class="glass-panel" style="width: 100%; max-width: 1000px; height: 80vh; display: flex; flex-direction: column; padding: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                    <h3 style="margin: 0;">Build Logs</h3>
+                    <button class="primary-btn" id="closeLogsBtn" style="background: #ef4444; padding: 0.5rem 1rem;">Close</button>
                 </div>
-            </section>
-        </main>
+                <pre id="buildOutput" style="flex: 1; overflow-y: auto; background: rgba(0,0,0,0.5); padding: 1rem; border-radius: 8px; color: #a78bfa; font-family: monospace; white-space: pre-wrap; font-size: 0.9rem;"></pre>
+            </div>
+        </div>
+
     </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
