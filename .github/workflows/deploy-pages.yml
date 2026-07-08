@@ -25,6 +25,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v4
+        with:
+          enablement: true
+      - name: Copy live config
+        run: cp keymap-drawer/eyelash_corne.yaml web-editor/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
