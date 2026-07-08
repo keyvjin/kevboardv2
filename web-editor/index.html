@@ -59,31 +59,58 @@
                     <h1>Kevboard <span>Configurator</span></h1>
                     <div style="display: flex; gap: 1rem;">
                         <button class="primary-btn" id="exportBtn">Export Keymap</button>
-                        <button class="primary-btn" id="compileBtn" style="background: #10b981;">Compile Firmware</button>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="primary-btn" id="compileBtn" style="background: #10b981;">Compile Firmware</button>
+                            <button class="primary-btn" id="transferBtn" style="background: #3b82f6; opacity: 0.5; cursor: not-allowed;" title="Waiting for keyboard..." disabled>Transfer Firmware</button>
+                        </div>
                     </div>
                 </header>
 
                 <main class="editor-workspace">
-                    <aside class="sidebar glass-panel">
-                        <h3>Layers</h3>
-                        <ul class="layer-list" id="layerList">
-                            <!-- Dynamically populated -->
-                        </ul>
-                        
-                        <h3 class="mt-4">Tools</h3>
-                        <div class="tool-grid">
-                            <button class="tool-btn">Q</button>
-                            <button class="tool-btn">W</button>
-                            <button class="tool-btn">E</button>
-                            <button class="tool-btn">R</button>
-                            <button class="tool-btn">T</button>
-                            <button class="tool-btn">Y</button>
-                        </div>
-                    </aside>
+                    <div style="display: flex; gap: 1.5rem; min-height: 40vh; flex-shrink: 0; position: relative;">
+                        <aside class="sidebar glass-panel" style="width: 250px; display: flex; flex-direction: column;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h3>Layers</h3>
+                                <button id="addLayerBtn" style="background: none; border: none; color: var(--accent); cursor: pointer; font-size: 1.5rem; line-height: 1; padding: 0 5px;" title="Add new layer">+</button>
+                            </div>
+                            <ul class="layer-list" id="layerList" style="flex: 1; overflow-y: auto;">
+                                <!-- Dynamically populated -->
+                            </ul>
+                        </aside>
 
-                    <section class="keyboard-view glass-panel">
-                        <div class="keyboard-layout" id="keyboardLayout">
-                            <!-- Dynamic keys will be rendered here -->
+                        <section class="keyboard-view glass-panel" style="flex: 1;">
+                            <div class="keyboard-layout" id="keyboardLayout">
+                                <!-- Dynamic keys will be rendered here -->
+                            </div>
+                        </section>
+                    </div>
+
+                    <section class="palette-view glass-panel" id="paletteView" style="display: flex; flex-direction: row; flex: 1; overflow: hidden;">
+                        
+                        <!-- Left side: Advanced Editor (always visible when a key is selected) -->
+                        <div id="advancedEditor" style="display: none; padding: 1.5rem; flex-direction: column; gap: 0.8rem; width: 300px; border-right: 1px solid var(--glass-border); background: rgba(0,0,0,0.2);">
+                            <h3 style="margin: 0; font-size: 1rem; color: var(--text-secondary);">Key Properties</h3>
+                            <div style="display: flex; gap: 0.5rem; flex-direction: column;">
+                                <div style="position: relative;">
+                                    <input type="text" id="keyEditorInput" style="width: 100%; padding: 0.8rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white; font-family: sans-serif; font-weight: bold; font-size: 1.2rem;" placeholder="Search or type ZMK..." autocomplete="off">
+                                    <ul id="autocompleteResults" class="autocomplete-list" style="display: none;"></ul>
+                                </div>
+                            </div>
+                            <p id="keyEditorDesc" style="font-size: 0.85rem; color: #a78bfa; margin: 0;"></p>
+                        </div>
+
+                        <!-- Right side: Tabs and Grid -->
+                        <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                            <div class="palette-tabs" id="paletteTabs">
+                                <button class="palette-tab active" data-tab="basic">Basic</button>
+                                <button class="palette-tab" data-tab="nav">Nav / Media</button>
+                                <button class="palette-tab" data-tab="hardware">System / RGB</button>
+                                <button class="palette-tab" data-tab="layer">Layers</button>
+                            </div>
+                            
+                            <div class="palette-content" id="paletteContent" style="flex: 1; overflow-y: auto; padding: 1.5rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.5rem;">
+                                <!-- Generated keys go here -->
+                            </div>
                         </div>
                     </section>
                 </main>
@@ -102,9 +129,11 @@
             </div>
         </div>
 
+
     </div>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+    <script src="zmk_keycodes.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

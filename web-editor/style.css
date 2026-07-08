@@ -41,6 +41,12 @@ body {
     display: flex;
     flex-direction: column;
     padding: 1.5rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    resize: horizontal;
+    flex-shrink: 0;
+    min-width: 150px;
+    max-width: 350px;
 }
 
 .brand h2 {
@@ -185,9 +191,70 @@ header h1 span {
 
 .editor-workspace {
     display: flex;
+    flex-direction: column;
     gap: 1.5rem;
     flex: 1;
     overflow: hidden;
+}
+
+.palette-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 1rem 0;
+}
+
+.palette-tab {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.palette-tab:hover {
+    color: white;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px 8px 0 0;
+}
+
+.palette-tab.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+.palette-key {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 6px;
+    padding: 0.6rem;
+    color: white;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 60px;
+    min-height: 50px;
+    transition: all 0.1s ease;
+    user-select: none;
+}
+
+.palette-key:hover {
+    transform: scale(1.05);
+    border-color: var(--accent);
+    z-index: 2;
+}
+
+.palette-key:active {
+    transform: scale(0.95);
 }
 
 .sidebar {
@@ -196,6 +263,11 @@ header h1 span {
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    overflow-x: hidden;
+    resize: horizontal;
+    flex-shrink: 0;
+    min-width: 200px;
+    max-width: 400px;
 }
 
 h3 {
@@ -223,6 +295,7 @@ h3 {
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s ease;
+    word-break: break-all;
 }
 
 .layer-list li:hover {
@@ -262,34 +335,45 @@ h3 {
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
 .keyboard-layout {
-    display: grid;
-    gap: 0.5rem;
+    position: relative;
+    width: 1000px;
+    height: 350px;
+    transform: scale(0.85); /* Scale down slightly to fit the view */
+    transform-origin: center;
 }
 
 .key {
-    width: 60px;
-    height: 60px;
+    position: absolute;
+    width: 52px;
+    height: 52px;
     background: var(--key-bg);
     border: 1px solid var(--key-border);
     border-radius: 8px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.2rem;
+    font-size: 0.85rem;
+    line-height: 1.1;
+    word-break: break-all;
+    text-align: center;
     cursor: pointer;
     transition: all 0.2s ease;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Center the origin for rotation */
+    transform-origin: center;
 }
 
 .key:hover {
     border-color: var(--accent);
-    transform: translateY(-2px);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    /* Keep the base transform rotation but scale up slightly by using a CSS variable in JS, or we just override it in JS entirely */
+    filter: brightness(1.2);
 }
 
 .key:active {
-    transform: translateY(0);
+    filter: brightness(0.9);
 }
