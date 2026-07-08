@@ -96,6 +96,26 @@ int main() {
     });
 
     // API Endpoint for compilation
+    svr.Post("/api/export", [](const httplib::Request& req, httplib::Response& res) {
+        std::cout << "[POST] /api/export - Exporting keymap...\n";
+        
+        FILE* f = fopen("temp_layout.json", "w");
+        if (f) {
+            fwrite(req.body.c_str(), 1, req.body.length(), f);
+            fclose(f);
+        }
+
+        std::cout << "Running Python parser...\n";
+        ExecResult r = exec("python3 update_keymap.py");
+        if (r.code != 0) {
+            res.status = 500;
+            res.set_content("Error updating keymap: " + r.output, "text/plain");
+            return;
+        }
+
+        res.set_content("Success", "text/plain");
+    });
+
     svr.Post("/api/compile", [](const httplib::Request& req, httplib::Response& res) {
         std::cout << "[POST] /api/compile - Starting build...\n";
         

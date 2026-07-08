@@ -572,10 +572,62 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     // --- Compile Button Logic ---
+    const exportBtn = document.getElementById('exportBtn');
     const compileBtn = document.getElementById('compileBtn');
     const logsOverlay = document.getElementById('logsOverlay');
     const closeLogsBtn = document.getElementById('closeLogsBtn');
     const buildOutput = document.getElementById('buildOutput');
+
+    function getPayload() {
+        const compileLayers = {};
+        Object.keys(layers).forEach(layerName => {
+            compileLayers[layerName] = layers[layerName].map(idString => idToZmk(idString));
+        });
+        
+        const compileSensors = {};
+        Object.keys(sensors).forEach(layerName => {
+            compileSensors[layerName] = {
+                up: idToZmk(sensors[layerName].up),
+                down: idToZmk(sensors[layerName].down)
+            };
+        });
+        
+        return { layers: compileLayers, sensors: compileSensors };
+    }
+
+    if (exportBtn) {
+        exportBtn.addEventListener('click', async () => {
+            const originalText = exportBtn.textContent;
+            exportBtn.textContent = "Exporting...";
+            exportBtn.disabled = true;
+            exportBtn.style.opacity = '0.7';
+            
+            try {
+                const res = await fetch('/api/export', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(getPayload())
+                });
+                
+                if (res.ok) {
+                    exportBtn.textContent = "Success!";
+                    exportBtn.style.background = "var(--success)";
+                } else {
+                    exportBtn.textContent = "Failed";
+                    exportBtn.style.background = "var(--error)";
+                }
+            } catch(e) {
+                exportBtn.textContent = "Error";
+            }
+            
+            setTimeout(() => {
+                exportBtn.textContent = originalText;
+                exportBtn.disabled = false;
+                exportBtn.style.opacity = '1';
+                exportBtn.style.background = '';
+            }, 3000);
+        });
+    }
 
     if (compileBtn) {
         compileBtn.addEventListener('click', async () => {
@@ -585,24 +637,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             compileBtn.textContent = "Compiling...";
             
             try {
-                // Map IDs back to raw ZMK codes for compilation
-                const compileLayers = {};
-                Object.keys(layers).forEach(layerName => {
-                    compileLayers[layerName] = layers[layerName].map(idString => idToZmk(idString));
-                });
-                
-                const compileSensors = {};
-                Object.keys(sensors).forEach(layerName => {
-                    compileSensors[layerName] = {
-                        up: idToZmk(sensors[layerName].up),
-                        down: idToZmk(sensors[layerName].down)
-                    };
-                });
-
                 const res = await fetch('/api/compile', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ layers: compileLayers, sensors: compileSensors })
+                    body: JSON.stringify(getPayload())
                 });
                 if (!res.ok) throw new Error("Server error: " + res.status);
                 const data = await res.json();
