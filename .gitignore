@@ -7,3 +7,9 @@ tools/
 # Local ZMK Workspace
 .zmk-workspace/
 firmware/
+
+# Local editor build artifacts
+server
+temp_layout.json
+__pycache__/
+*.pyc

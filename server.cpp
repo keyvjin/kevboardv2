@@ -6,6 +6,8 @@
 #include <cstdio>
 #include <stdexcept>
 #include <vector>
+#include <fstream>
+#include <sys/wait.h>
 
 // Helper to execute a shell command, read its stdout/stderr, and get its exit status
 struct ExecResult {
@@ -106,8 +108,8 @@ int main() {
         }
 
         std::cout << "Running Python parser...\n";
-        ExecResult r = exec("python3 update_keymap.py");
-        if (r.code != 0) {
+        ExecResult r = exec("python3 update_keymap.py 2>&1");
+        if (r.exit_status != 0) {
             res.status = 500;
             res.set_content("Error updating keymap: " + r.output, "text/plain");
             return;
@@ -157,14 +159,16 @@ int main() {
         res.set_content(r.output, "application/json");
     });
 
+    // Always derive the layout from the keymap file the firmware is built from,
+    // so manual edits / git pulls are never clobbered by a stale snapshot.
     svr.Get("/api/layout", [](const httplib::Request& req, httplib::Response& res) {
-        std::ifstream ifs("temp_layout.json");
-        if (ifs.is_open()) {
-            std::string content((std::istreambuf_iterator<char>(ifs)), (std::istreambuf_iterator<char>()));
-            res.set_content(content, "application/json");
+        ExecResult r = exec("python3 parse_keymap_to_json.py --stdout 2>&1");
+        if (r.exit_status == 0) {
+            res.set_content(r.output, "application/json");
         } else {
-            res.status = 404;
-            res.set_content("{\"error\": \"not found\"}", "application/json");
+            std::cerr << "Failed to parse keymap: " << r.output << "\n";
+            res.status = 500;
+            res.set_content("{\"error\": \"" + escapeJSON(r.output) + "\"}", "application/json");
         }
     });
 
@@ -178,11 +182,11 @@ int main() {
 
     std::cout << "=== Kevboard C++ Server ===\n";
     std::cout << "Serving web-editor/ at http://localhost:8000\n";
-    std::cout << "API endpoints enabled: /api/compile, /api/status, /api/transfer\n";
+    std::cout << "API endpoints enabled: /api/layout, /api/export, /api/compile, /api/status, /api/transfer\n";
     std::cout << "Press Ctrl+C to stop.\n";
 
-    // Bind and listen
-    svr.listen("0.0.0.0", 8000);
+    // Bind to localhost only: these endpoints rewrite the keymap and run builds/flashes
+    svr.listen("127.0.0.1", 8000);
 
     return 0;
 }

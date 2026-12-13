@@ -1,0 +1,1 @@
+target_sources_ifdef(CONFIG_ZMK_RGB_UNDERGLOW app PRIVATE layer_rgb.c)

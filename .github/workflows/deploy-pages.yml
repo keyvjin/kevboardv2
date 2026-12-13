@@ -26,7 +26,9 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Copy live config
-        run: cp keymap-drawer/eyelash_corne.yaml web-editor/
+        run: |
+          cp keymap-drawer/eyelash_corne.yaml web-editor/
+          python3 parse_keymap_to_json.py -o web-editor/layout.json
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
